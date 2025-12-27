@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loom Clone | Premium Video Messaging</title>
+    <meta name="description" content="Record, share, and communicate faster with Loom Clone.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button id="sidebar-toggle" class="sidebar-toggle-btn">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon"><i class="ph-fill ph-video-camera"></i></span>
+                    <span class="logo-text">LoomClone</span>
+                </div>
+            </div>
+
+            <!-- Workspace Switcher Section -->
+            <div class="workspace-section">
+                <div class="workspace-card" id="workspace-card">
+                    <div class="workspace-info">
+                        <div class="workspace-name" id="workspace-display-name">Imtiaz's Workspace</div>
+                        <div class="workspace-members"><span id="workspace-member-count">1</span> member</div>
+                    </div>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+
+                <!-- Workspace Dropdown -->
+                <div class="dropdown-menu workspace-dropdown" id="workspace-menu">
+                    <div class="dropdown-header-content">
+                        <div class="workspace-avatar-large">I</div>
+                        <h4 id="dropdown-workspace-name">Imtiaz's Workspace</h4>
+                        <p><span id="dropdown-member-count">1</span> member</p>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-actions">
+                        <button class="btn btn-primary primary-invite-btn" id="open-invite-modal-dropdown">
+                            <i class="ph ph-user-plus"></i>
+                            <span>Invite teammates</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn invite-btn" id="open-invite-modal-sidebar">
+                    <i class="ph ph-user-plus"></i>
+                    <span>Invite teammates</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="#" class="nav-item" data-view="for-you">
+                        <i class="ph ph-user-circle"></i>
+                        <span>For you</span>
+                    </a>
+                    <a href="#" class="nav-item active" data-view="library">
+                        <i class="ph ph-sidebar-simple"></i>
+                        <span>Library</span>
+                    </a>
+
+                    <div class="nav-dropdown-wrapper">
+                        <a href="#" class="nav-item" id="settings-trigger">
+                            <i class="ph ph-gear"></i>
+                            <span>Settings</span>
+                            <i class="ph ph-caret-down" id="settings-chevron"
+                                style="margin-left: auto; font-size: 0.9em; transition: transform 0.2s;"></i>
+                        </a>
+                        <div class="nav-sub-menu hidden" id="settings-submenu"
+                            style="padding-left: 12px; display: none;">
+                            <a href="#" class="nav-item sub-item" data-view="settings-personal"
+                                style="font-size: 0.9rem;">
+                                <i class="ph ph-user"></i>
+                                <span>Personal</span>
+                            </a>
+                            <a href="#" class="nav-item sub-item" data-view="settings-workspace"
+                                style="font-size: 0.9rem;">
+                                <i class="ph ph-buildings"></i>
+                                <span>Workspace</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-divider"></div>
+
+                <div class="spaces-section">
+                    <div class="spaces-header">
+                        <span>Spaces</span>
+                        <i class="ph ph-plus" id="create-space-btn"></i>
+                    </div>
+                    <div class="nav-group" id="spaces-list">
+                        <!-- Spaces will be rendered here -->
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="sidebar-avatar">JS</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sidebar-user-name">John Smith</div>
+                        <div class="user-plan">Free Plan</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <!-- Global Search or empty space -->
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="global-search"
+                            placeholder="Search for people, tags, folders, Spaces, and Looms">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="total-videos-badge" id="video-limit">
+                        Total Videos: <span id="video-count">0</span>
+                    </div>
+
+                    <div class="header-action-item" id="notification-trigger">
+                        <i class="ph ph-bell"></i>
+                        <span class="notification-dot"></span>
+
+                        <!-- Notifications Dropdown -->
+                        <div class="dropdown-menu notifications-dropdown" id="notifications-menu">
+                            <div class="dropdown-header">
+                                <h3>Notifications</h3>
+                                <button class="icon-btn"><i class="ph ph-arrow-square-out"></i></button>
+                            </div>
+                            <div class="dropdown-tabs">
+                                <button class="tab-btn active" data-tab="overview">Overview</button>
+                                <button class="tab-btn" data-tab="shared">Shared with me</button>
+                                <button class="tab-btn" data-tab="comments">Comments</button>
+                            </div>
+                            <div class="notification-list" id="notification-list">
+                                <!-- Notifications will be injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="header-action-item profile-trigger" id="profile-trigger">
+                        <div class="avatar-circle" id="header-avatar">JS</div>
+
+                        <!-- Profile Dropdown -->
+                        <div class="dropdown-menu profile-dropdown" id="profile-menu">
+                            <div class="profile-summary">
+                                <div class="avatar-large" id="profile-avatar-large">JS</div>
+                                <div class="profile-details">
+                                    <div class="profile-name" id="profile-display-name">John Smith</div>
+                                    <div class="profile-video-count"><span id="profile-total-videos">0</span> videos
+                                        created</div>
+                                </div>
+                            </div>
+                            <div class="nav-divider"></div>
+                            <div class="dropdown-group">
+                                <button class="dropdown-item" id="edit-profile-btn">
+                                    <i class="ph ph-user-circle"></i>
+                                    <span>Edit profile</span>
+                                </button>
+                                <button class="dropdown-item" id="logout-btn">
+                                    <i class="ph ph-sign-out"></i>
+                                    <span>Log out</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Edit Profile Modal -->
+            <div id="edit-profile-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Edit Profile</h2>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="profile-upload">
+                            <div class="avatar-extra-large" id="modal-avatar-preview">JS</div>
+                            <label for="avatar-input" class="btn btn-secondary btn-sm">
+                                Change Picture
+                                <input type="file" id="avatar-input" hidden accept="image/*">
+                            </label>
+                        </div>
+                        <div class="input-group">
+                            <label>Username</label>
+                            <input type="text" id="username-input" placeholder="Enter username">
+                        </div>
+                        <button class="btn btn-primary full-width" id="save-profile-btn">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+
+            <section class="content-body">
+                <div id="library-view-container">
+                    <div class="content-header library-header">
+                        <div class="header-left">
+                            <h1 id="view-title">My Library</h1>
+                            <div class="content-filters" id="content-filters">
+                                <button class="filter-btn active">Videos</button>
+                            </div>
+                        </div>
+                        <div class="header-right">
+                            <button class="btn btn-secondary" id="new-folder-btn">New folder</button>
+                            <button class="btn btn-primary" id="record-video-btn">Record Video</button>
+                        </div>
+                    </div>
+
+                    <div id="library-content-area">
+                        <!-- Folders Section -->
+                        <div class="folders-section hidden" id="folders-section">
+                            <h3 class="section-title">Folders</h3>
+                            <div class="folders-grid" id="folders-grid">
+                                <!-- folders rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Videos Section -->
+                        <div class="videos-section">
+                            <h3 class="section-title">Videos</h3>
+                            <div class="video-grid" id="video-grid">
+                                <!-- videos rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Detail View Container -->
+                <div id="video-detail-view" style="display: none;">
+                    <div class="video-detail-layout">
+                        <!-- Top Header Area -->
+                        <div class="video-detail-header">
+                            <div class="header-left">
+                                <h1 id="detail-video-title">Untitled Video</h1>
+                                <div class="video-meta-sub">
+                                    <span id="detail-video-author" class="author-name">User</span>
+                                    <span class="separator">•</span>
+                                    <span id="detail-video-date" class="date-text">Just now</span>
+                                </div>
+                            </div>
+                            <div class="header-right">
+                                <div class="view-count-badge"><span id="detail-view-count">0</span> views</div>
+
+                                <button class="btn btn-secondary btn-icon-text" id="detail-copy-link">
+                                    <i class="ph ph-link"></i>
+                                    <span>Copy link</span>
+                                </button>
+
+                                <button class="btn btn-secondary btn-icon-only" id="detail-download-btn">
+                                    <i class="ph ph-download-simple"></i>
+                                </button>
+
+
+                            </div>
+                        </div>
+
+                        <div class="video-content-grid">
+                            <!-- Main Content (Player + Interactions) -->
+                            <div class="video-main-column">
+                                <div class="video-player-wrapper-large" id="detail-player-wrapper">
+                                    <video id="detail-video-player" preload="metadata"
+                                        style="width:100%; height:100%; object-fit:contain;"></video>
+
+                                    <!-- Custom Controls -->
+                                    <div class="video-controls" id="detail-controls">
+                                        <button class="control-btn" id="detail-play-btn"><i
+                                                class="ph ph-play-fill"></i></button>
+
+                                        <div class="video-progress-container" id="detail-progress-container">
+                                            <div class="video-progress-bar" id="detail-progress-bar"></div>
+                                        </div>
+
+                                        <div class="video-time" id="detail-time-display">0:00 / 0:00</div>
+
+                                        <div class="volume-container">
+                                            <i class="ph ph-speaker-high"></i>
+                                            <input type="range" min="0" max="1" step="0.1" value="1"
+                                                class="volume-slider" id="detail-volume-slider">
+                                        </div>
+
+                                        <button class="control-btn" id="detail-fullscreen-btn"><i
+                                                class="ph ph-corners-out"></i></button>
+                                    </div>
+                                    <!-- Trim UI Overlay -->
+                                    <div id="trim-ui-overlay"
+                                        style="display:none; position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.8); padding:16px; color:white;">
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                            <span>Trim Video <span id="trim-time-display"
+                                                    style="margin-left:16px; font-weight:normal; font-family:monospace; color:#ddd; font-size:0.9em;"></span></span>
+                                            <div style="gap:8px; display:flex;">
+                                                <button class="btn btn-primary btn-sm" id="save-trim-btn">Save
+                                                    Trim</button>
+                                                <button class="btn btn-secondary btn-sm"
+                                                    id="cancel-trim-btn">Cancel</button>
+                                            </div>
+                                        </div>
+                                        <div id="trim-track"
+                                            style="height:4px; background:#444; position:relative; margin-top:20px; cursor:pointer;">
+                                            <div id="trim-fill"
+                                                style="position:absolute; left:0%; right:0%; top:-4px; bottom:-4px; background:var(--primary); opacity:0.5;">
+                                            </div>
+                                            <div id="trim-handle-start"
+                                                style="position:absolute; left:0%; top:-12px; bottom:-12px; width:12px; background:white; cursor: ew-resize; border-radius:4px; box-shadow:0 2px 4px rgba(0,0,0,0.5);">
+                                            </div>
+                                            <div id="trim-handle-end"
+                                                style="position:absolute; right:0%; top:-12px; bottom:-12px; width:12px; background:white; cursor: ew-resize; border-radius:4px; box-shadow:0 2px 4px rgba(0,0,0,0.5);">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="video-interaction-bar">
+                                    <div class="emoji-reactions">
+                                        <button class="reaction-btn" title="Laugh">😂</button>
+                                        <button class="reaction-btn" title="Love">😍</button>
+                                        <button class="reaction-btn" title="Wow">😮</button>
+                                        <button class="reaction-btn" title="Clap">👏</button>
+                                        <button class="reaction-btn" title="Thumbs Up">👍</button>
+                                        <button class="reaction-btn" title="Thumbs Down">👎</button>
+                                        <button class="reaction-btn add-reaction"><i
+                                                class="ph ph-smiley-plus"></i></button>
+                                    </div>
+
+                                    <button class="btn btn-outline btn-comment-trigger">
+                                        <i class="ph ph-chat-circle-text"></i> Comment
+                                    </button>
+                                </div>
+
+                                <div class="video-info-section">
+                                    <div class="info-block">
+                                        <h3>Summary</h3>
+                                        <textarea id="detail-summary-input" class="auto-save-textarea"
+                                            placeholder="Add a summary..."></textarea>
+                                    </div>
+                                    <!-- Chapters and Tags removed -->
+                                </div>
+                            </div>
+
+                            <!-- Right Sidebar (Tabs) -->
+                            <div class="video-sidebar-column">
+                                <div class="sidebar-tabs-header">
+                                    <button class="tab-link active" data-tab="activity">Activity</button>
+                                    <button class="tab-link" data-tab="transcript">Transcript</button>
+                                    <button class="tab-link" data-tab="views">Views</button>
+                                    <button class="tab-link" data-tab="edit">Edit</button>
+                                </div>
+                                <div class="sidebar-tab-content">
+                                    <div id="tab-activity" class="tab-pane active">
+                                        <div id="activity-log" class="activity-log-list">
+                                            <!-- Activity items will be injected here -->
+                                            <div class="empty-tab-state">
+                                                <p>No comments or activity yet.</p>
+                                            </div>
+                                        </div>
+                                        <div class="activity-input-area" id="activity-comment-area"
+                                            style="display:none; margin-top: 16px;">
+                                            <textarea id="activity-comment-input" class="auto-save-textarea"
+                                                style="min-height: 60px; font-size: 0.9rem;"
+                                                placeholder="Write a comment... (Press Enter to post)"></textarea>
+                                        </div>
+                                    </div>
+                                    <div id="tab-transcript" class="tab-pane">
+                                        <div class="transcript-placeholder">
+                                            <div class="placeholder-line width-80"></div>
+                                            <div class="placeholder-line width-60"></div>
+                                            <div class="placeholder-line width-90"></div>
+                                            <div class="placeholder-line width-70"></div>
+                                            <div class="placeholder-line width-50"></div>
+                                        </div>
+                                    </div>
+                                    <div id="tab-views" class="tab-pane">
+                                        <div class="views-analytics">
+                                            <h3>Analytics</h3>
+                                            <div class="stat-card">
+                                                <div class="stat-value" id="analytics-view-count">0</div>
+                                                <div class="stat-label">Total Views</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="tab-edit" class="tab-pane">
+                                        <div class="edit-tools">
+                                            <button class="btn btn-secondary full-width" id="btn-trim-video"><i
+                                                    class="ph ph-scissors"></i>
+                                                Trim Video</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Space View Container -->
+                <div id="space-view-container" style="display: none;">
+                    <div class="space-view-header">
+                        <div class="space-info-main">
+                            <span class="eyebrow">Space</span>
+                            <h1 id="space-title-large">Space Name</h1>
+                            <div class="space-header-meta">
+                                <div class="meta-item">
+                                    <span class="space-avatar-small" id="space-avatar-small">A</span>
+                                    <span id="space-member-count">1 member</span>
+                                </div>
+                                <!-- <span class="meta-dot">•</span> -->
+                                <div class="meta-item plain">
+                                    <span id="space-video-count-header">0 videos</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-header-actions">
+                            <button class="btn btn-outline" id="space-new-folder-btn">New folder</button>
+                            <button class="btn btn-primary" id="space-add-video-btn">Add video</button>
+                        </div>
+                    </div>
+                    <div class="nav-divider" style="margin: 24px 0;"></div>
+                    <div class="space-content-body">
+                        <div class="folders-section hidden" id="space-folders-section">
+                            <h3 class="section-title">Folders</h3>
+                            <div class="folders-grid" id="space-folders-grid"></div>
+                        </div>
+                        <div class="videos-section">
+                            <!-- <h3 class="section-title">Videos</h3> -->
+                            <div class="video-grid" id="space-video-grid"></div>
+                            <div class="space-empty-state hidden" id="space-empty-state"
+                                style="text-align: center; padding: 60px 0; grid-column: 1 / -1;">
+                                <div class="empty-icon" style="font-size: 48px; color: #cbd5e1; margin-bottom: 16px;"><i
+                                        class="ph ph-video-camera"></i></div>
+                                <h2
+                                    style="font-size: 1.25rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">
+                                    No videos in this space (yet)</h2>
+                                <p style="color: var(--text-secondary);">Add a video to share it with the team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- END space-view-container -->
+
+                <!-- Settings View Container -->
+                <div id="settings-view-container" style="display: none;">
+                    <div class="settings-content-wrapper" style="max-width: 600px; margin: 0 auto; padding-top: 40px;">
+
+                        <!-- Personal Settings -->
+                        <div id="settings-personal-section" class="settings-section hidden">
+                            <h1
+                                style="margin-bottom: 32px; font-size: 2rem; font-weight: 700; color: var(--text-main);">
+                                Personal Settings</h1>
+
+                            <div class="setting-item" style="margin-bottom: 24px;">
+                                <label
+                                    style="display:block; font-weight: 600; margin-bottom: 12px; color: var(--text-main);">Profile
+                                    Picture</label>
+                                <div style="display: flex; align-items: center; gap: 24px;">
+                                    <div class="avatar-large" id="settings-avatar-preview"
+                                        style="width: 80px; height: 80px; font-size: 2rem; background: var(--primary); color: white; border-radius: 50%; display: grid; place-items: center; font-weight: 600;">
+                                        JS</div>
+                                    <div>
+                                        <button class="btn btn-secondary"
+                                            onclick="document.getElementById('settings-avatar-input').click()">Upload
+                                            New Picture</button>
+                                        <input type="file" id="settings-avatar-input" hidden accept="image/*">
+                                        <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                                            Recommended size: 400x400px</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-item" style="margin-bottom: 32px;">
+                                <label
+                                    style="display:block; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">Username</label>
+                                <input type="text" id="settings-username-input" class="input-text"
+                                    style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem;">
+                            </div>
+
+                            <button class="btn btn-primary" id="save-personal-settings-btn"
+                                style="padding: 12px 24px;">Save Changes</button>
+                        </div>
+
+                        <!-- Workspace Settings -->
+                        <div id="settings-workspace-section" class="settings-section hidden">
+                            <h1
+                                style="margin-bottom: 32px; font-size: 2rem; font-weight: 700; color: var(--text-main);">
+                                Workspace Settings</h1>
+
+                            <div class="setting-item" style="margin-bottom: 24px;">
+                                <label
+                                    style="display:block; font-weight: 600; margin-bottom: 12px; color: var(--text-main);">Workspace
+                                    Logo</label>
+                                <div style="display: flex; align-items: center; gap: 24px;">
+                                    <div class="workspace-logo-preview" id="settings-workspace-logo-preview"
+                                        style="width: 80px; height: 80px; border-radius: 12px; background: #f1f5f9; display: grid; place-items: center; color: var(--text-secondary); font-size: 2rem; overflow:hidden;">
+                                        <i class="ph ph-buildings"></i>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-secondary"
+                                            onclick="document.getElementById('settings-workspace-logo-input').click()">Upload
+                                            Logo</button>
+                                        <input type="file" id="settings-workspace-logo-input" hidden accept="image/*">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-item" style="margin-bottom: 24px;">
+                                <label
+                                    style="display:block; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">Workspace
+                                    Name</label>
+                                <input type="text" id="settings-workspace-name-input" class="input-text"
+                                    style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem;">
+                            </div>
+
+                            <div class="setting-item" style="margin-bottom: 32px;">
+                                <label
+                                    style="display:block; font-weight: 600; margin-bottom: 12px; color: var(--text-main);">Members</label>
+                                <div
+                                    style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                    <div
+                                        style="display: flex; gap: 12px; align-items: center; justify-content: space-between;">
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div class="members-avatars-list"
+                                                style="display: flex; padding-left: 10px;">
+                                                <div class="avatar-small"
+                                                    style="margin-left: -10px; border: 2px solid white; background: var(--primary);">
+                                                    JS</div>
+                                                <div class="avatar-small"
+                                                    style="margin-left: -10px; border: 2px solid white; background: #10b981;">
+                                                    AB</div>
+                                            </div>
+                                            <span style="color: var(--text-secondary); font-size: 0.9rem;">2
+                                                members</span>
+                                        </div>
+                                        <button class="btn btn-secondary btn-sm" id="settings-add-member-btn"><i
+                                                class="ph ph-user-plus"></i> Add Member</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="save-workspace-settings-btn"
+                                style="padding: 12px 24px;">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Invite Teammates Modal -->
+    <div id="invite-modal" class="modal">
+        <div class="modal-content invite-modal-content">
+            <div class="modal-header">
+                <h2>Invite teammates</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+
+            <div class="landscape-layout">
+                <div class="invite-left">
+                    <p class="modal-subtitle">Collaborate with your team by inviting them to your workspace.</p>
+                    <div class="invite-form">
+                        <div class="form-group">
+                            <label for="invite-email">Email address</label>
+                            <input type="email" id="invite-email" placeholder="name@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="invite-role">Role</label>
+                            <select id="invite-role">
+                                <option value="member">Member</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary full-width" id="send-invite-btn">Send Invite</button>
+                    </div>
+                </div>
+
+                <div class="invite-right">
+                    <div class="invited-list-section">
+                        <h4>Recently Invited</h4>
+                        <div id="invited-list" class="invited-list">
+                            <!-- Invitations will be listed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="video-player-modal" class="modal">
+        <div class="modal-content video-player-content">
+            <div class="video-container-wrapper">
+                <video id="main-video-player" src=""></video>
+                <div class="video-controls-overlay">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="video-progress"></div>
+                    </div>
+                    <div class="controls-row">
+                        <div class="left-controls">
+                            <button id="play-pause-btn" class="control-btn"><i class="ph ph-play"></i></button>
+                            <span class="video-time-display">0:00 / 0:00</span>
+                            <button id="volume-btn" class="control-btn"><i class="ph ph-speaker-high"></i></button>
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                        </div>
+                        <div class="right-controls">
+                            <button id="settings-btn" class="control-btn"><i class="ph ph-gear"></i></button>
+                            <button id="fullscreen-btn" class="control-btn"><i class="ph ph-corners-out"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <button class="close-video-modal"><i class="ph ph-x"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Space Modal -->
+    <div id="create-space-modal" class="modal">
+        <div class="modal-content space-modal-content">
+            <div class="modal-header no-border">
+                <h2 class="modal-title">Create a new Space</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="space-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="space-name-input" class="input-text" placeholder="Up to 20 characters"
+                        maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label>Members</label>
+                    <p class="input-hint">Members can add others and change settings for this Space. They will receive
+                        notifications when other members share videos to it.</p>
+                    <input type="text" id="space-members-input" class="input-text" placeholder="Enter names">
+                </div>
+
+                <div class="form-group">
+                    <label>Privacy</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="space-privacy" value="open" checked>
+                            <div class="radio-content">
+                                <span class="radio-title">Open</span>
+                                <span class="radio-desc">Anyone at Imtiaz's Workspace can join</span>
+                            </div>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="space-privacy" value="closed">
+                            <div class="radio-content">
+                                <span class="radio-title">Closed</span>
+                                <span class="radio-desc">Only invited people can join</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions start">
+                    <button class="btn btn-tertiary" id="cancel-space-btn">Cancel</button>
+                    <button class="btn btn-primary" id="confirm-space-btn">Create Space</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Space Modal -->
+    <div id="create-space-modal" class="modal">
+        <div class="modal-content space-modal-content">
+            <div class="modal-header no-border">
+                <h2 class="modal-title">Create a new Space</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="space-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="space-name-input" class="input-text" placeholder="Up to 20 characters"
+                        maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label>Members</label>
+                    <p class="input-hint">Members can add others and change settings for this Space. They will receive
+                        notifications when other members share videos to it.</p>
+                    <input type="text" id="space-members-input" class="input-text" placeholder="Enter names">
+                </div>
+
+                <div class="form-group">
+                    <label>Privacy</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="space-privacy" value="open" checked>
+                            <div class="radio-content">
+                                <span class="radio-title">Open</span>
+                                <span class="radio-desc">Anyone at Imtiaz's Workspace can join</span>
+                            </div>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="space-privacy" value="closed">
+                            <div class="radio-content">
+                                <span class="radio-title">Closed</span>
+                                <span class="radio-desc">Only invited people can join</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions start">
+                    <button class="btn btn-tertiary" id="cancel-space-btn">Cancel</button>
+                    <button class="btn btn-primary" id="confirm-space-btn">Create Space</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Video to Space Modal -->
+    <div id="add-video-to-space-modal" class="modal">
+        <div class="modal-content space-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add videos to Space</h2>
+                <button class="close-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="video-selection-list" id="space-video-selection-list">
+                    <!-- Videos will be rendered here -->
+                </div>
+                <div class="modal-actions end">
+                    <button class="btn btn-tertiary" id="cancel-add-video-btn">Cancel</button>
+                    <button class="btn btn-primary" id="confirm-add-video-btn">Add Video(s)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/video-patch.js"></script>
+    <script src="js/folder-patch.js"></script>
+    <script src="js/debug-folder.js"></script>
+    <script src="js/folder-click-fix.js"></script>
+    <script src="js/folder-render-fix.js"></script>
+    <div id="toast-container" class="toast-container"></div>
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content delete-content">
+            <h3 id="delete-title">Delete Folder?</h3>
+            <p id="delete-message">Are you sure you want to delete this folder?</p>
+            <div class="modal-actions">
+                <button class="btn btn-tertiary" id="cancel-delete-btn">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Bubble -->
+    <div id="camera-bubble" class="camera-bubble hidden">
+        <video id="camera-feed" autoplay muted playsinline></video>
+    </div>
+
+    <!-- Recording Overlay -->
+    <div id="recording-overlay" class="recording-overlay hidden">
+        <div class="recording-controls-bar">
+            <div class="recording-timer">
+                <div class="recording-dot"></div>
+                <span id="recording-time">00:00</span>
+            </div>
+            <div class="recording-actions">
+                <button class="record-control-btn" id="toggle-camera-btn" title="Toggle Camera">
+                    <i class="ph ph-video-camera"></i>
+                </button>
+                <button class="record-control-btn stop" id="stop-recording-btn" title="Stop Recording">
+                    <div class="stop-icon"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Bulk Action Bar -->
+    <div id="bulk-action-bar" class="bulk-action-bar hidden">
+        <div class="bulk-info">
+            <span id="bulk-count">0</span> selected
+        </div>
+        <div class="bulk-actions">
+            <button class="btn btn-secondary" id="bulk-move-btn"><i class="ph ph-folder-notch-plus"></i> Move to
+                folder</button>
+            <button class="btn btn-danger" id="bulk-delete-btn"><i class="ph ph-trash"></i> Delete</button>
+            <button class="btn-close-bulk" id="bulk-cancel-btn"><i class="ph ph-x"></i></button>
+        </div>
+    </div>
+
+    <!-- Move to Folder Modal -->
+    <div id="move-modal" class="modal">
+        <div class="modal-content move-content">
+            <h3>Move to Folder</h3>
+            <div id="move-folder-list" class="move-folder-list">
+                <!-- Populated via JS -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-tertiary" id="cancel-move-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Recording Setup Modal -->
+    <div id="recording-setup-modal" class="modal">
+        <div class="modal-content recording-setup-content">
+            <button class="close-modal"><i class="ph ph-x"></i></button>
+
+            <div class="recording-layout">
+                <!-- Left Column: Configuration -->
+                <div class="setup-column">
+                    <div class="setup-header">
+                        <h2>New Recording</h2>
+                        <p>Configure your devices and start capturing.</p>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">SOURCE</label>
+                        <div class="source-options">
+                            <label class="source-card active">
+                                <input type="radio" name="rec-source" value="screen-cam" checked>
+                                <div class="source-icon"><i class="ph ph-check-circle-fill"></i></div>
+                                <!-- Custom Radio -->
+                                <div class="source-details">
+                                    <div class="source-title">
+                                        <div class="icon-combo">
+                                            <i class="ph ph-desktop"></i>
+                                            <i class="ph ph-plus" style="font-size: 10px;"></i>
+                                            <i class="ph ph-video-camera"></i>
+                                        </div>
+                                        Screen + Camera
+                                    </div>
+                                    <div class="source-desc">Record your entire screen with a camera bubble.</div>
+                                </div>
+                            </label>
+
+                            <label class="source-card">
+                                <input type="radio" name="rec-source" value="screen-only">
+                                <div class="source-icon"><i class="ph ph-circle"></i></div>
+                                <div class="source-details">
+                                    <div class="source-title">
+                                        <i class="ph ph-desktop"></i> Screen Only
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="source-card">
+                                <input type="radio" name="rec-source" value="cam-only">
+                                <div class="source-icon"><i class="ph ph-circle"></i></div>
+                                <div class="source-details">
+                                    <div class="source-title">
+                                        <i class="ph ph-video-camera"></i> Camera Only
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">DEVICES</label>
+                        <div class="device-selectors">
+                            <div class="device-input">
+                                <label>Camera</label>
+                                <div class="select-wrapper">
+                                    <i class="ph ph-video-camera input-icon"></i>
+                                    <select class="clean-select">
+                                        <option>FaceTime HD Camera</option>
+                                        <option>External Webcam</option>
+                                    </select>
+                                    <i class="ph ph-caret-down arrow"></i>
+                                </div>
+                            </div>
+                            <div class="device-input">
+                                <label>Microphone</label>
+                                <div class="select-wrapper">
+                                    <i class="ph ph-microphone input-icon"></i>
+                                    <select class="clean-select">
+                                        <option>MacBook Pro Microphone</option>
+                                        <option>External Mic</option>
+                                    </select>
+                                    <i class="ph ph-caret-down arrow"></i>
+                                </div>
+                                <div class="mic-level-meter">
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                    <div class="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="final-start-recording-btn" class="btn btn-primary full-width large-btn">
+                        <div class="rec-dot"></div> Start Recording
+                    </button>
+                </div>
+
+                <!-- Right Column: Preview -->
+                <div class="preview-column">
+                    <div class="preview-container">
+                        <!-- Mock Background (Blurred) -->
+                        <div class="preview-blur-bg"></div>
+
+                        <!-- Camera Bubble Preview -->
+                        <div class="preview-camera-bubble">
+                            <div class="bubble-placeholder">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80"
+                                    alt="Camera Preview">
+                            </div>
+                        </div>
+
+                        <!-- Ready Badge -->
+                        <div class="ready-badge">Ready to capture</div>
+
+                        <!-- Floating Controls (Visual Only) -->
+                        <div class="preview-controls">
+                            <button class="icon-btn"><i class="ph ph-microphone"></i></button>
+                            <button class="icon-btn"><i class="ph ph-video-camera"></i></button>
+                            <div class="divider"></div>
+                            <button class="preview-record-btn">
+                                <div class="rec-icon-inner">
+                                    <div class="dot"></div> Record
+                                </div>
+                            </button>
+                            <div class="divider"></div>
+                            <button class="icon-btn"><i class="ph ph-gear"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+</html>
